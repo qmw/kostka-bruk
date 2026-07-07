@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Schibsted Grotesk", ui-sans-serif, sans-serif;
+  --font-mono: "Fira Mono", ui-monospace, monospace;
+
+  --color-beton: #D8D6D2;      /* jasny beton — tło */
+  --color-beton-2: #C7C5C0;    /* beton cień */
+  --color-bialy: #F2F0EC;      /* złamana biel */
+  --color-grafit: #3A3A38;     /* grafit — płyty ciemne */
+  --color-grafit-2: #2E2E2C;   /* grafit głębszy */
+  --color-pomarancz: #FF6B1A;  /* pomarańcz bezpieczeństwa */
+  --color-czern: #141412;      /* czerń linii / fug */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-beton);
+  color: var(--color-czern);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-pomarancz);
+  color: var(--color-czern);
+}
+
+/* ── PASEK DEMO (obowiązkowy) ─────────────────────────────────────── */
+#promo-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:2.25rem;display:flex;align-items:center;justify-content:center;gap:.4rem;background:#0d0d10;color:#f3f3f1;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:0 1rem;text-align:center}
+#promo-bar strong{font-weight:700}
+#promo-bar:hover{background:#16161a}
+#nav{top:2.25rem}   /* nawigacja zsunięta pod pasek */
+
+/* ── ZIARNO BETONU (nakładka na całość) ───────────────────────────── */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:70;
+  pointer-events:none;
+  opacity:.5;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* ── SIATKA RYSUNKU TECHNICZNEGO (tło hero) ───────────────────────── */
+.siatka-tech{
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-czern) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-czern) 9%, transparent) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+
+/* ── REVEAL ───────────────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.is-visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.2s}
+.reveal-d3{transition-delay:.3s}
+
+/* ── LINIA WYMIAROWA (jak z rysunku budowlanego) ──────────────────── */
+.dim{
+  display:flex;align-items:center;gap:.6rem;
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+}
+.dim::before,.dim::after{content:"";flex:1;height:2px;background:currentColor;min-width:1.25rem;position:relative}
+.dim-l::before{clip-path:polygon(0 50%, 10px 0, 10px 100%)}
+.dim::before{background:linear-gradient(currentColor,currentColor)}
+.dim > .dim-strzalka-l,.dim > .dim-strzalka-p{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;flex:none}
+.dim > .dim-strzalka-l{border-right:9px solid currentColor;margin-right:-0.6rem}
+.dim > .dim-strzalka-p{border-left:9px solid currentColor;margin-left:-0.6rem}
+
+/* ── TEKST KONTUROWY (ogromne napisy tła) ─────────────────────────── */
+.kontur{
+  -webkit-text-stroke:2px var(--color-czern);
+  color:transparent;
+}
+.kontur-bialy{
+  -webkit-text-stroke:2px color-mix(in srgb, var(--color-bialy) 35%, transparent);
+  color:transparent;
+}
+
+/* ── PIONOWY NAPIS ────────────────────────────────────────────────── */
+.pion{writing-mode:vertical-rl}
+
+/* ── MOZAIKA — fugi przez gap + czarne tło ────────────────────────── */
+.fuga{background:var(--color-czern);gap:3px}
+.fuga > *{min-width:0}
+
+/* ── HOVER bloków mozaiki ─────────────────────────────────────────── */
+.blok-foto{overflow:hidden;position:relative}
+.blok-foto img{transition:transform .6s cubic-bezier(.22,.61,.36,1), filter .6s ease;filter:saturate(.65) contrast(1.05)}
+.blok-foto:hover img{transform:scale(1.06) translate(-1%, -1%);filter:saturate(1) contrast(1.05)}
+.blok-uslugi{transition:transform .35s cubic-bezier(.22,.61,.36,1), background .35s ease, color .35s ease}
+.blok-uslugi:hover{transform:translate(-3px,-3px)}
+
+/* ── MARKIER SEKCJI (numeracja techniczna) ────────────────────────── */
+.rys-nr{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.55rem;
+}
+.rys-nr::before{content:"";width:2.4rem;height:2px;background:var(--color-pomarancz)}

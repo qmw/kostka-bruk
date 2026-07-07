@@ -1,0 +1,555 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const nav = [
+  { href: "#uslugi", label: "Usługi" },
+  { href: "#realizacje", label: "Realizacje" },
+  { href: "#proces", label: "Proces" },
+  { href: "#cennik", label: "Cennik" },
+  { href: "#opinie", label: "Opinie" },
+  { href: "#kontakt", label: "Kontakt" },
+];
+
+// ── USŁUGI — mozaika „flamandzka": bloki o różnych rozmiarach ──────────
+const uslugi = [
+  {
+    nr: "U-01",
+    nazwa: "Podjazdy i parkingi",
+    opis: "Nawierzchnie pod ruch kołowy — od podjazdu przy domu po plac manewrowy. Podbudowa liczona pod tonaż, spadki 2%, zagęszczenie warstwami.",
+    tag: "GR. 8 CM / RUCH KOŁOWY",
+    span: "col-span-6 md:col-span-4 md:row-span-2",
+    ton: "grafit",
+  },
+  {
+    nr: "U-02",
+    nazwa: "Tarasy i ścieżki",
+    opis: "Płyty wielkoformatowe, kostka bezfazowa, dzikie wzory. Nawierzchnie piesze wokół domu i w ogrodzie.",
+    tag: "GR. 4–6 CM / RUCH PIESZY",
+    span: "col-span-6 md:col-span-2",
+    ton: "bialy",
+  },
+  {
+    nr: "U-03",
+    nazwa: "Obrzeża i murki",
+    opis: "Oporniki, palisadowe obrzeża, murki oporowe i gabiony. Zamknięcie nawierzchni na sztywno.",
+    tag: "BETON C25/30",
+    span: "col-span-3 md:col-span-2",
+    ton: "beton",
+  },
+  {
+    nr: "U-04",
+    nazwa: "Odwodnienia liniowe",
+    opis: "Korytka ACO, wpusty, drenaż francuski. Woda spływa tam, gdzie ma spływać — nie do garażu.",
+    tag: "KL. B125 / C250",
+    span: "col-span-3 md:col-span-2",
+    ton: "pomarancz",
+  },
+  {
+    nr: "U-05",
+    nazwa: "Renowacja i czyszczenie",
+    opis: "Mycie ciśnieniowe, piaskowanie fug, impregnacja. Dziesięcioletni bruk wraca do koloru z palety.",
+    tag: "IMPREGNAT + FUGA",
+    span: "col-span-6 md:col-span-2",
+    ton: "bialy",
+  },
+  {
+    nr: "U-06",
+    nazwa: "Palisady i schody",
+    opis: "Schody blokowe, palisady betonowe i granitowe, stopnice na skarpach. Różnice terenu bez betonowania „na dziko”.",
+    tag: "H = 15–18 CM / STOPIEŃ",
+    span: "col-span-6 md:col-span-4",
+    ton: "grafit",
+  },
+];
+
+// ── REALIZACJE — mozaika zdjęć jak wzór bruku ──────────────────────────
+const realizacje = [
+  {
+    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    alt: "Podjazd z kostki brukowej przed domem jednorodzinnym",
+    typ: "PODJAZD + OPASKA",
+    gdzie: "GLIWICE-ŁABĘDY",
+    m2: "210 M²",
+    span: "col-span-6 md:col-span-3 md:row-span-2",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=80",
+    alt: "Taras i ścieżki ogrodowe z płyt betonowych",
+    typ: "TARAS + ŚCIEŻKI",
+    gdzie: "ZABRZE",
+    m2: "86 M²",
+    span: "col-span-3 md:col-span-2",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
+    alt: "Ekipa brukarska podczas prac przy podbudowie",
+    typ: "PLAC MANEWROWY",
+    gdzie: "KNURÓW",
+    m2: "540 M²",
+    span: "col-span-3 md:col-span-1",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80",
+    alt: "Nawierzchnia wokół domu z basenem",
+    typ: "OPASKA + TARAS",
+    gdzie: "PYSKOWICE",
+    m2: "132 M²",
+    span: "col-span-6 md:col-span-3",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
+    alt: "Wjazd z kostki granitowej do rezydencji",
+    typ: "KOSTKA GRANITOWA",
+    gdzie: "GLIWICE-BOJKÓW",
+    m2: "174 M²",
+    span: "col-span-3 md:col-span-2",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=900&q=80",
+    alt: "Podjazd i chodnik przed domem szeregowym",
+    typ: "PODJAZD SZEREGÓWKI",
+    gdzie: "TARNOWSKIE GÓRY",
+    m2: "64 M²",
+    span: "col-span-3 md:col-span-2",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+    alt: "Nowoczesna nawierzchnia z płyt wielkoformatowych",
+    typ: "PŁYTY 80×80",
+    gdzie: "GLIWICE-CENTRUM",
+    m2: "98 M²",
+    span: "col-span-6 md:col-span-2",
+  },
+];
+
+// ── PROCES — warstwy jak z przekroju budowlanego ───────────────────────
+const proces = [
+  {
+    nr: "01",
+    nazwa: "Wycena i pomiar",
+    opis: "Wizja lokalna, pomiar laserem, badanie gruntu szpilą. Wycena pozycjami — wiesz, za co płacisz.",
+    detal: "POMIAR ±1 CM / WYCENA 48 H",
+  },
+  {
+    nr: "02",
+    nazwa: "Korytowanie",
+    opis: "Zdejmujemy grunt na projektowaną głębokość (35–50 cm pod ruch kołowy). Wywóz urobku w cenie.",
+    detal: "GŁ. KORYTA 35–50 CM",
+  },
+  {
+    nr: "03",
+    nazwa: "Podbudowa",
+    opis: "Kruszywo łamane 0–31,5 mm zagęszczane warstwami co 10 cm płytą 400 kg. To podbudowa niesie samochód, nie kostka.",
+    detal: "ZAGĘSZCZENIE IS ≥ 0,98",
+  },
+  {
+    nr: "04",
+    nazwa: "Układanie",
+    opis: "Podsypka 3 cm, kostka układana pod sznurek i łatę. Spadki 2% od budynku. Cięcia piłą stołową, nie szlifierką z ręki.",
+    detal: "SPADEK 2% / SZNUREK + ŁATA",
+  },
+  {
+    nr: "05",
+    nazwa: "Fugowanie i odbiór",
+    opis: "Zamulenie piaskiem kwarcowym, wibrowanie płytą z gumą, sprzątnięcie placu. Protokół odbioru i 5 lat gwarancji.",
+    detal: "GWARANCJA 60 MIES.",
+  },
+];
+
+const warstwy = [
+  { nazwa: "KOSTKA BETONOWA", wym: "8 CM", h: "h-10", ton: "bg-bialy text-czern" },
+  { nazwa: "PODSYPKA CEM.-PIASKOWA 1:4", wym: "3 CM", h: "h-6", ton: "bg-pomarancz text-czern" },
+  { nazwa: "KRUSZYWO ŁAMANE 0–31,5 MM", wym: "20 CM", h: "h-16", ton: "bg-beton-2 text-czern" },
+  { nazwa: "PIASEK STABILIZOWANY", wym: "10 CM", h: "h-9", ton: "bg-beton text-czern" },
+  { nazwa: "GRUNT RODZIMY ZAGĘSZCZONY", wym: "—", h: "h-8", ton: "bg-grafit-2 text-bialy" },
+];
+
+// ── CENNIK ─────────────────────────────────────────────────────────────
+const cennik = [
+  { poz: "P-01", nazwa: "Kostka betonowa", zakres: "robocizna + materiał", cena: "160–220", jedn: "ZŁ/M²" },
+  { poz: "P-02", nazwa: "Kostka granitowa", zakres: "robocizna + materiał", cena: "280–420", jedn: "ZŁ/M²" },
+  { poz: "P-03", nazwa: "Kostka ekologiczna / ażurowa", zakres: "robocizna + materiał", cena: "140–190", jedn: "ZŁ/M²" },
+  { poz: "P-04", nazwa: "Podbudowa pod ruch kołowy", zakres: "korytowanie + kruszywo + zagęszczenie", cena: "90–130", jedn: "ZŁ/M²" },
+  { poz: "P-05", nazwa: "Obrzeża betonowe na ławie", zakres: "8×30 cm, beton C25/30", cena: "45–60", jedn: "ZŁ/MB" },
+  { poz: "P-06", nazwa: "Odwodnienie liniowe", zakres: "korytko kl. B125 + podłączenie", cena: "120–180", jedn: "ZŁ/MB" },
+];
+
+// ── LICZBY ─────────────────────────────────────────────────────────────
+const liczby = [
+  { wart: 17, sufiks: "", label: "LAT W BRUKARSTWIE" },
+  { wart: 84500, sufiks: " M²", label: "UŁOŻONYCH NAWIERZCHNI" },
+  { wart: 640, sufiks: "+", label: "ODEBRANYCH REALIZACJI" },
+  { wart: 12, sufiks: "", label: "OSÓB W DWÓCH BRYGADACH" },
+];
+
+// ── OPINIE ─────────────────────────────────────────────────────────────
+const opinie = [
+  {
+    tekst: "Podjazd 200 m² zrobiony w 8 dni roboczych. Zero „przyjedziemy jutro” — harmonogram z wyceny trzymał się co do dnia. Po dwóch zimach kostka stoi jak wylana.",
+    kto: "MAREK S.",
+    gdzie: "GLIWICE-ŻERNIKI",
+    real: "PODJAZD 204 M²",
+  },
+  {
+    tekst: "Trzy firmy mówiły, że woda z posesji „jakoś zejdzie”. KOSTKA jako jedyna policzyła spadki i wstawiła odwodnienie liniowe. Garaż suchy pierwszy raz od dziesięciu lat.",
+    kto: "ANNA I PIOTR W.",
+    gdzie: "ZABRZE",
+    real: "PODJAZD + ODWODNIENIE 96 M²",
+  },
+  {
+    tekst: "Wycena rozpisana pozycjami jak kosztorys budowlany — od korytowania po fugę. Na koniec kwota z faktury równa kwocie z oferty. U brukarzy rzadkość.",
+    kto: "TOMASZ K.",
+    gdzie: "TARNOWSKIE GÓRY",
+    real: "TARAS + ŚCIEŻKI 118 M²",
+  },
+];
+
+const tonBloku: Record<string, string> = {
+  grafit: "bg-grafit text-bialy hover:bg-grafit-2",
+  bialy: "bg-bialy text-czern hover:bg-pomarancz",
+  beton: "bg-beton text-czern hover:bg-bialy",
+  pomarancz: "bg-pomarancz text-czern hover:bg-bialy",
+};
+---
+
+<Layout>
+  <!-- ═══ NAWIGACJA — pasek techniczny z blokami ═══ -->
+  <nav id="nav" class="fixed left-0 right-0 z-50 border-b-[3px] border-czern">
+    <div class="flex items-stretch h-14">
+      <a href="#top" class="flex items-center gap-2 bg-pomarancz px-4 md:px-6 border-r-[3px] border-czern">
+        <span class="font-display font-black text-2xl tracking-tight leading-none">KOSTKA<sup class="text-xs align-super">®</sup></span>
+      </a>
+      <div class="hidden lg:flex items-stretch flex-1">
+        {nav.map((l, i) => (
+          <a href={l.href} class="flex items-center px-5 font-mono text-[.72rem] uppercase tracking-[.16em] border-r-2 border-czern/25 hover:bg-czern hover:text-bialy transition-colors">
+            <span class="text-pomarancz mr-2">{String(i + 1).padStart(2, "0")}</span>{l.label}
+          </a>
+        ))}
+      </div>
+      <div class="flex-1 lg:hidden"></div>
+      <a href="tel:+48322304187" class="hidden md:flex items-center gap-2 bg-grafit text-bialy px-5 border-l-[3px] border-czern font-mono text-sm tracking-wider hover:bg-czern transition-colors">
+        <span class="w-2 h-2 bg-pomarancz inline-block"></span>32 230 41 87
+      </a>
+      <button id="burger" aria-label="Menu" class="lg:hidden flex flex-col justify-center gap-[5px] px-5 border-l-[3px] border-czern bg-bialy">
+        <span class="block w-6 h-[3px] bg-czern"></span>
+        <span class="block w-6 h-[3px] bg-czern"></span>
+        <span class="block w-6 h-[3px] bg-pomarancz"></span>
+      </button>
+    </div>
+    <!-- MENU MOBILNE -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-czern text-bialy border-t-[3px] border-pomarancz">
+      {nav.map((l, i) => (
+        <a href={l.href} class="flex items-baseline gap-4 px-6 py-4 border-b border-bialy/15 font-display font-extrabold text-3xl uppercase tracking-tight">
+          <span class="font-mono text-xs text-pomarancz tracking-[.2em]">{String(i + 1).padStart(2, "0")}</span>{l.label}
+        </a>
+      ))}
+      <a href="tel:+48322304187" class="flex items-center gap-3 px-6 py-4 font-mono text-sm tracking-widest bg-pomarancz text-czern">
+        TEL. 32 230 41 87 → ZADZWOŃ
+      </a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- ═══ HERO — monolit typograficzny + tabliczka rysunkowa ═══ -->
+    <header class="relative bg-beton siatka-tech pt-32 md:pt-36 border-b-[3px] border-czern overflow-hidden">
+      <span class="pion hidden md:block absolute right-4 top-40 z-10 font-mono text-[.65rem] tracking-[.35em] uppercase text-czern/60">
+        GLIWICE • ŚLĄSK • 50°17′N 18°40′E
+      </span>
+
+      <div class="relative z-10 px-4 md:px-10">
+        <p class="rys-nr text-czern/70 mb-2 reveal">RYS. 01 — NAWIERZCHNIE Z KOSTKI</p>
+        <h1 class="font-display font-black uppercase leading-[.82] tracking-[-0.03em] text-[clamp(4.2rem,17vw,19rem)] md:text-[clamp(6rem,12.5vw,15rem)] reveal">
+          KOST<span class="text-pomarancz">KA</span>
+        </h1>
+        <div class="dim text-czern max-w-3xl mt-1 reveal reveal-d1">
+          <span class="dim-strzalka-l"></span>
+          <span>BRUKARSTWO — PODJAZDY — TARASY — SKALA 1:1</span>
+          <span class="dim-strzalka-p"></span>
+        </div>
+      </div>
+
+      <!-- Tabliczka rysunkowa + CTA + foto — trzy nachodzące płyty -->
+      <div class="relative z-10 mt-10 md:mt-14 grid grid-cols-6 fuga border-t-[3px] border-czern">
+        <div class="col-span-6 md:col-span-3 bg-bialy p-6 md:p-8">
+          <p class="font-mono text-[.68rem] uppercase tracking-[.2em] text-czern/60 mb-4">TABLICZKA RYSUNKU — DANE WYKONAWCY</p>
+          <div class="grid grid-cols-2 gap-x-6 gap-y-3 font-mono text-[.78rem] leading-snug">
+            <div class="border-l-2 border-pomarancz pl-3"><span class="block text-czern/55">WYKONAWCA</span>KOSTKA — brukarstwo i&nbsp;nawierzchnie</div>
+            <div class="border-l-2 border-pomarancz pl-3"><span class="block text-czern/55">SIEDZIBA</span>ul. Portowa 12, 44-100 Gliwice</div>
+            <div class="border-l-2 border-pomarancz pl-3"><span class="block text-czern/55">OBSZAR ROBÓT</span>Gliwice + 40 km (Śląsk)</div>
+            <div class="border-l-2 border-pomarancz pl-3"><span class="block text-czern/55">TELEFON</span>32 230 41 87</div>
+            <div class="border-l-2 border-pomarancz pl-3"><span class="block text-czern/55">DOŚWIADCZENIE</span>17 lat / 84 500 m²</div>
+            <div class="border-l-2 border-pomarancz pl-3"><span class="block text-czern/55">GWARANCJA</span>60 miesięcy</div>
+          </div>
+        </div>
+        <a href="#kontakt" class="col-span-6 md:col-span-1 bg-pomarancz text-czern p-6 flex flex-col justify-between min-h-40 group">
+          <span class="font-mono text-[.68rem] uppercase tracking-[.2em]">POZ. 00</span>
+          <span class="font-display font-black text-3xl md:text-4xl uppercase leading-[.9] tracking-tight">Bezpłatna wycena<span class="block mt-2 transition-transform group-hover:translate-x-2">→</span></span>
+        </a>
+        <figure class="col-span-6 md:col-span-2 blok-foto bg-grafit min-h-56 md:min-h-0">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80" alt="Prace brukarskie — układanie nawierzchni" class="absolute inset-0 w-full h-full object-cover" loading="eager" />
+          <figcaption class="absolute bottom-0 left-0 bg-czern text-bialy font-mono text-[.65rem] tracking-[.18em] uppercase px-3 py-2">FOT. 01 — BUDOWA PODBUDOWY</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <!-- ═══ 01 / USŁUGI — mozaika bloków jak wzór układania ═══ -->
+    <section id="uslugi" class="border-b-[3px] border-czern bg-beton scroll-mt-24">
+      <div class="px-4 md:px-10 pt-16 md:pt-24 pb-8 flex flex-wrap items-end justify-between gap-4">
+        <div class="reveal">
+          <p class="rys-nr text-czern/70">RYS. 02 — ZAKRES ROBÓT</p>
+          <h2 class="font-display font-black uppercase leading-[.85] tracking-[-0.02em] text-[clamp(3rem,9vw,8.5rem)]">Usługi</h2>
+        </div>
+        <p class="font-mono text-[.72rem] uppercase tracking-[.16em] max-w-xs text-czern/70 reveal reveal-d1">
+          Sześć pozycji. Każda z podbudową liczoną pod obciążenie, nie „na oko".
+        </p>
+      </div>
+      <div class="grid grid-cols-6 fuga border-t-[3px] border-czern">
+        {uslugi.map((u) => (
+          <article class={`blok-uslugi ${u.span} ${tonBloku[u.ton]} p-6 md:p-8 flex flex-col justify-between min-h-52 md:min-h-60 reveal`}>
+            <div class="flex items-start justify-between gap-4">
+              <span class="font-mono text-[.68rem] tracking-[.2em] opacity-70">{u.nr}</span>
+              <span class="font-mono text-[.62rem] tracking-[.14em] border border-current px-2 py-1">{u.tag}</span>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold uppercase text-3xl md:text-4xl leading-[.9] tracking-tight mt-6">{u.nazwa}</h3>
+              <p class="mt-3 text-sm md:text-[.92rem] leading-relaxed opacity-85 max-w-md">{u.opis}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ═══ 02 / REALIZACJE — mozaika zdjęć o różnych rozmiarach ═══ -->
+    <section id="realizacje" class="bg-grafit text-bialy border-b-[3px] border-czern scroll-mt-24">
+      <div class="px-4 md:px-10 pt-16 md:pt-24 pb-8 flex flex-wrap items-end justify-between gap-4">
+        <div class="reveal">
+          <p class="rys-nr text-bialy/60">RYS. 03 — DOKUMENTACJA FOTOGRAFICZNA</p>
+          <h2 class="font-display font-black uppercase leading-[.85] tracking-[-0.02em] text-[clamp(3rem,9vw,8.5rem)]">Realiza<span class="kontur-bialy">cje</span></h2>
+        </div>
+        <p class="font-mono text-[.72rem] uppercase tracking-[.16em] max-w-xs text-bialy/60 reveal reveal-d1">
+          Układ bloków = wzór flamandzki. Tak samo układamy kostkę.
+        </p>
+      </div>
+      <div class="grid grid-cols-6 fuga auto-rows-[11rem] md:auto-rows-[13rem] border-t-[3px] border-czern">
+        {realizacje.map((r) => (
+          <figure class={`blok-foto bg-grafit-2 ${r.span} reveal`}>
+            <img src={r.img} alt={r.alt} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <figcaption class="absolute inset-x-0 bottom-0 flex items-stretch justify-between bg-czern/90 font-mono text-[.62rem] md:text-[.68rem] tracking-[.12em] uppercase">
+              <span class="px-3 py-2">{r.typ} • {r.gdzie}</span>
+              <span class="px-3 py-2 bg-pomarancz text-czern font-bold whitespace-nowrap">{r.m2}</span>
+            </figcaption>
+          </figure>
+        ))}
+        <div class="col-span-6 md:col-span-1 bg-pomarancz text-czern p-5 flex flex-col justify-between">
+          <span class="font-mono text-[.65rem] tracking-[.18em] uppercase">CD. NA ŻYCZENIE</span>
+          <p class="font-display font-extrabold uppercase text-2xl leading-[.9] tracking-tight">Zobacz realizacje w&nbsp;swojej okolicy →</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ LICZBY — pas z licznikami ═══ -->
+    <section class="bg-czern text-bialy border-b-[3px] border-czern">
+      <div class="grid grid-cols-2 lg:grid-cols-4 fuga">
+        {liczby.map((l) => (
+          <div class="bg-czern p-6 md:p-10 reveal">
+            <p class="font-display font-black text-5xl md:text-7xl leading-none tracking-tight text-pomarancz">
+              <span data-count={l.wart}>0</span><span class="text-bialy text-3xl md:text-5xl">{l.sufiks}</span>
+            </p>
+            <p class="font-mono text-[.65rem] tracking-[.2em] uppercase mt-3 text-bialy/60">{l.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ═══ 03 / PROCES — kroki + przekrój warstw ═══ -->
+    <section id="proces" class="bg-beton border-b-[3px] border-czern scroll-mt-24">
+      <div class="px-4 md:px-10 pt-16 md:pt-24 pb-8 reveal">
+        <p class="rys-nr text-czern/70">RYS. 04 — TECHNOLOGIA WYKONANIA</p>
+        <h2 class="font-display font-black uppercase leading-[.85] tracking-[-0.02em] text-[clamp(3rem,9vw,8.5rem)]">Proces</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 fuga border-t-[3px] border-czern">
+        <!-- Kroki: 5 płyt, schodkowe wcięcia -->
+        <div class="lg:col-span-3 bg-beton">
+          {proces.map((p, i) => (
+            <div class={`border-b-2 border-czern last:border-b-0 p-6 md:p-8 flex gap-5 md:gap-8 reveal ${i % 2 === 1 ? "md:pl-20 bg-bialy" : ""}`}>
+              <span class="font-display font-black text-5xl md:text-6xl leading-none text-pomarancz shrink-0">{p.nr}</span>
+              <div>
+                <h3 class="font-display font-extrabold uppercase text-2xl md:text-3xl tracking-tight leading-none">{p.nazwa}</h3>
+                <p class="mt-2 text-sm md:text-[.92rem] leading-relaxed text-czern/80 max-w-lg">{p.opis}</p>
+                <p class="font-mono text-[.65rem] tracking-[.18em] uppercase mt-3 inline-block border border-czern px-2 py-1">{p.detal}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <!-- Przekrój nawierzchni -->
+        <aside class="lg:col-span-2 bg-grafit text-bialy p-6 md:p-8 flex flex-col reveal">
+          <p class="font-mono text-[.68rem] uppercase tracking-[.2em] text-bialy/60">PRZEKRÓJ A–A</p>
+          <h3 class="font-display font-extrabold uppercase text-2xl md:text-3xl tracking-tight mt-1">Warstwy nawierzchni<br />pod ruch kołowy</h3>
+          <div class="mt-6 border-[3px] border-bialy/80">
+            {warstwy.map((w) => (
+              <div class={`${w.h} ${w.ton} border-b-[3px] last:border-b-0 border-czern flex items-center justify-between px-3 font-mono text-[.6rem] md:text-[.66rem] tracking-[.12em] uppercase`}>
+                <span class="truncate">{w.nazwa}</span>
+                <span class="font-bold ml-3 whitespace-nowrap">{w.wym}</span>
+              </div>
+            ))}
+          </div>
+          <div class="dim text-bialy/70 mt-3">
+            <span class="dim-strzalka-l"></span>
+            <span>ŁĄCZNIE ~41 CM KONSTRUKCJI</span>
+            <span class="dim-strzalka-p"></span>
+          </div>
+          <p class="mt-auto pt-6 text-sm leading-relaxed text-bialy/75">
+            90% reklamacji w brukarstwie to zapadnięta podbudowa. Dlatego u nas
+            każdą warstwę zagęszczamy osobno i mierzymy — zanim położymy
+            pierwszą kostkę.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ═══ 04 / CENNIK — tabela techniczna ═══ -->
+    <section id="cennik" class="bg-bialy border-b-[3px] border-czern scroll-mt-24">
+      <div class="px-4 md:px-10 pt-16 md:pt-24 pb-8 flex flex-wrap items-end justify-between gap-4">
+        <div class="reveal">
+          <p class="rys-nr text-czern/70">RYS. 05 — KOSZTORYS ORIENTACYJNY</p>
+          <h2 class="font-display font-black uppercase leading-[.85] tracking-[-0.02em] text-[clamp(3rem,9vw,8.5rem)]">Cennik</h2>
+        </div>
+        <p class="font-mono text-[.72rem] uppercase tracking-[.16em] max-w-xs text-czern/70 reveal reveal-d1">
+          Ceny netto, ostateczna wycena po wizji lokalnej i pomiarze.
+        </p>
+      </div>
+      <div class="border-t-[3px] border-czern">
+        {cennik.map((c) => (
+          <div class="grid grid-cols-12 items-center border-b-2 border-czern px-4 md:px-10 py-4 md:py-5 gap-2 hover:bg-beton transition-colors reveal">
+            <span class="col-span-3 md:col-span-1 font-mono text-[.68rem] tracking-[.18em] text-pomarancz">{c.poz}</span>
+            <h3 class="col-span-9 md:col-span-5 font-display font-extrabold uppercase text-xl md:text-3xl tracking-tight leading-none">{c.nazwa}</h3>
+            <span class="col-span-6 md:col-span-3 font-mono text-[.65rem] md:text-[.7rem] uppercase tracking-[.12em] text-czern/60">{c.zakres}</span>
+            <span class="col-span-6 md:col-span-3 font-mono text-right text-base md:text-xl font-bold whitespace-nowrap">{c.cena} <span class="text-[.65em] text-czern/60">{c.jedn}</span></span>
+          </div>
+        ))}
+      </div>
+      <div class="px-4 md:px-10 py-6 font-mono text-[.65rem] uppercase tracking-[.16em] text-czern/60">
+        * Widełki zależą od wzoru układania, klasy kostki i warunków gruntowych. Minimalna wartość zlecenia: 8 000 zł netto.
+      </div>
+    </section>
+
+    <!-- ═══ 05 / OPINIE — trzy przesunięte płyty ═══ -->
+    <section id="opinie" class="bg-beton border-b-[3px] border-czern scroll-mt-24 overflow-hidden">
+      <div class="px-4 md:px-10 pt-16 md:pt-24 pb-8 reveal">
+        <p class="rys-nr text-czern/70">RYS. 06 — PROTOKOŁY ODBIORU</p>
+        <h2 class="font-display font-black uppercase leading-[.85] tracking-[-0.02em] text-[clamp(3rem,9vw,8.5rem)]">Opinie</h2>
+      </div>
+      <div class="px-4 md:px-10 pb-16 md:pb-24 grid md:grid-cols-3 gap-6 md:gap-4">
+        {opinie.map((o, i) => (
+          <blockquote class={`relative border-[3px] border-czern bg-bialy p-6 md:p-7 reveal ${i === 1 ? "md:translate-y-10" : ""} ${i === 2 ? "md:translate-y-20" : ""}`}>
+            <span class="absolute -top-6 left-4 font-display font-black text-7xl text-pomarancz leading-none select-none">„</span>
+            <p class="text-sm md:text-[.94rem] leading-relaxed mt-4">{o.tekst}</p>
+            <footer class="mt-5 pt-4 border-t-2 border-czern flex items-end justify-between gap-3">
+              <div>
+                <p class="font-display font-extrabold uppercase text-lg tracking-tight leading-none">{o.kto}</p>
+                <p class="font-mono text-[.62rem] tracking-[.16em] uppercase text-czern/60 mt-1">{o.gdzie}</p>
+              </div>
+              <span class="font-mono text-[.6rem] tracking-[.12em] uppercase bg-czern text-bialy px-2 py-1 whitespace-nowrap">{o.real}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </section>
+
+    <!-- ═══ 06 / KONTAKT — formularz + mapa ═══ -->
+    <section id="kontakt" class="bg-grafit text-bialy scroll-mt-24">
+      <div class="px-4 md:px-10 pt-16 md:pt-24 pb-8 reveal">
+        <p class="rys-nr text-bialy/60">RYS. 07 — ZLECENIE POMIARU</p>
+        <h2 class="font-display font-black uppercase leading-[.85] tracking-[-0.02em] text-[clamp(3rem,9vw,8.5rem)]">Kontakt</h2>
+      </div>
+
+      <div class="grid grid-cols-6 fuga border-t-[3px] border-czern">
+        <!-- Dane -->
+        <div class="col-span-6 md:col-span-2 bg-grafit-2 p-6 md:p-8 flex flex-col gap-6 reveal">
+          <div>
+            <p class="font-mono text-[.65rem] tracking-[.2em] uppercase text-bialy/50">TELEFON — PN–PT 7:00–17:00, SOB 8:00–13:00</p>
+            <a href="tel:+48322304187" class="font-display font-black text-4xl md:text-5xl tracking-tight text-pomarancz hover:text-bialy transition-colors">32 230 41 87</a>
+          </div>
+          <div>
+            <p class="font-mono text-[.65rem] tracking-[.2em] uppercase text-bialy/50">E-MAIL</p>
+            <a href="mailto:biuro@kostka-bruk.pl" class="font-mono text-base md:text-lg underline decoration-pomarancz decoration-2 underline-offset-4 hover:text-pomarancz transition-colors">biuro@kostka-bruk.pl</a>
+          </div>
+          <div class="font-mono text-[.78rem] leading-relaxed text-bialy/80">
+            <p class="text-bialy/50 text-[.65rem] tracking-[.2em] uppercase mb-1">BAZA SPRZĘTOWA</p>
+            KOSTKA — brukarstwo i nawierzchnie<br />
+            ul. Portowa 12, 44-100 Gliwice<br />
+            NIP 631-284-56-11
+          </div>
+          <div class="font-mono text-[.78rem] leading-relaxed text-bialy/80">
+            <p class="text-bialy/50 text-[.65rem] tracking-[.2em] uppercase mb-1">OBSZAR DZIAŁANIA</p>
+            Gliwice, Zabrze, Knurów, Pyskowice, Tarnowskie Góry, Ruda Śląska + 40 km
+          </div>
+        </div>
+
+        <!-- Formularz -->
+        <form class="col-span-6 md:col-span-2 bg-bialy text-czern p-6 md:p-8 flex flex-col gap-4 reveal" action="#" method="post" onsubmit="return false">
+          <p class="font-mono text-[.68rem] tracking-[.2em] uppercase text-czern/60">FORMULARZ WYCENY — ODPOWIEDŹ DO 48 H</p>
+          <label class="font-mono text-[.65rem] tracking-[.16em] uppercase">
+            Imię i nazwisko
+            <input type="text" name="imie" required class="mt-1 w-full border-2 border-czern bg-transparent px-3 py-2.5 font-body text-sm focus:outline-none focus:border-pomarancz" placeholder="Jan Kowalski" />
+          </label>
+          <label class="font-mono text-[.65rem] tracking-[.16em] uppercase">
+            Telefon
+            <input type="tel" name="telefon" required class="mt-1 w-full border-2 border-czern bg-transparent px-3 py-2.5 font-body text-sm focus:outline-none focus:border-pomarancz" placeholder="600 000 000" />
+          </label>
+          <label class="font-mono text-[.65rem] tracking-[.16em] uppercase">
+            Co układamy? (rodzaj + orientacyjne m²)
+            <textarea name="opis" rows="4" class="mt-1 w-full border-2 border-czern bg-transparent px-3 py-2.5 font-body text-sm focus:outline-none focus:border-pomarancz resize-none" placeholder="Podjazd ok. 120 m², kostka betonowa, Gliwice-Sikornik…"></textarea>
+          </label>
+          <button type="submit" class="mt-2 bg-pomarancz text-czern font-display font-black uppercase text-2xl tracking-tight py-4 border-2 border-czern hover:bg-czern hover:text-pomarancz transition-colors">
+            Zamów pomiar →
+          </button>
+        </form>
+
+        <!-- Mapa -->
+        <div class="col-span-6 md:col-span-2 bg-grafit-2 relative min-h-80 reveal">
+          <iframe
+            src="https://maps.google.com/maps?q=Gliwice%2C%20ul.%20Portowa&z=12&output=embed"
+            class="absolute inset-0 w-full h-full grayscale contrast-110"
+            style="border:0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa dojazdu — KOSTKA Gliwice"
+          ></iframe>
+          <span class="absolute top-0 left-0 bg-czern text-bialy font-mono text-[.62rem] tracking-[.18em] uppercase px-3 py-2 z-10">MAPA — GLIWICE, UL. PORTOWA 12</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ STOPKA ═══ -->
+    <footer class="bg-czern text-bialy border-t-[3px] border-pomarancz">
+      <div class="px-4 md:px-10 pt-12 md:pt-16 overflow-hidden">
+        <p class="font-display font-black uppercase leading-[.8] tracking-[-0.03em] text-[clamp(3.5rem,14vw,16rem)] kontur-bialy select-none" aria-hidden="true">KOSTKA</p>
+      </div>
+      <div class="px-4 md:px-10 py-8 grid gap-6 md:grid-cols-3 font-mono text-[.7rem] tracking-[.14em] uppercase text-bialy/60 border-t border-bialy/15">
+        <p>© 2026 KOSTKA — brukarstwo i&nbsp;nawierzchnie<br />ul. Portowa 12, 44-100 Gliwice</p>
+        <p>Firma i dane przedstawione poglądowo<br />na potrzeby portfolio.</p>
+        <p class="md:text-right">
+          Przykładowa strona zrobiona przez<br />
+          <a href="https://100strona.pl" target="_blank" rel="noopener" class="text-pomarancz font-bold hover:text-bialy transition-colors underline decoration-2 underline-offset-4">3P sp. z o.o.</a>
+        </p>
+      </div>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  #nav {
+    background: transparent;
+    transition: background .3s ease;
+  }
+  #nav.scrolled {
+    background: color-mix(in srgb, var(--color-beton) 92%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  #nav.scrolled #mobile-menu,
+  #nav #mobile-menu {
+    background: var(--color-czern);
+  }
+</style>

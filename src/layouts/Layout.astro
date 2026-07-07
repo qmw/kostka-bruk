@@ -1,0 +1,63 @@
+---
+import "../styles/global.css";
+interface Props { title?: string; description?: string; }
+const {
+  title = "KOSTKA — brukarstwo i nawierzchnie | Gliwice, Śląsk",
+  description = "Brukarz Gliwice — układanie kostki brukowej, podjazdy, parkingi, tarasy, odwodnienia. Firma brukarska KOSTKA: 17 lat doświadczenia, 84 500 m² ułożonych nawierzchni na Śląsku. Bezpłatna wycena.",
+} = Astro.props;
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Fira+Mono:wght@400;500;700&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body class="antialiased">
+    <!-- PASEK DEMO U GÓRY (obowiązkowy) -->
+    <a id="promo-bar" href="https://100strona.pl" target="_blank" rel="noopener">Strona pokazowa od <strong>100strona.pl</strong> · 100 zł/mc</a>
+    <slot />
+    <script>
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      const nav = document.getElementById("nav");
+      if (nav) {
+        const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+        onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+      }
+      const burger = document.getElementById("burger");
+      const mobileMenu = document.getElementById("mobile-menu");
+      burger?.addEventListener("click", () => mobileMenu?.classList.toggle("hidden"));
+      mobileMenu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobileMenu?.classList.add("hidden")));
+
+      // Liczniki (m², realizacje, lata) — animacja przy wejściu w viewport
+      const fmt = new Intl.NumberFormat("pl-PL");
+      const ioCnt = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          ioCnt.unobserve(el);
+          const target = Number(el.dataset.count ?? "0");
+          const dur = 1600;
+          const t0 = performance.now();
+          const tick = (t: number) => {
+            const p = Math.min((t - t0) / dur, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmt.format(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => ioCnt.observe(el));
+    </script>
+  </body>
+</html>
